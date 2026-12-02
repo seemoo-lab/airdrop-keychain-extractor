@@ -34,13 +34,16 @@ csrutil enable
 
 ## 2. Build and run the extractor
 
-We build and run the extraction utility (note that you need a developer certificate for this):
+We build and run the extraction utility. No developer certificate is needed: the binary is signed ad-hoc (`codesign -s -`) so that it carries the `keychain-access-groups` entitlement, which is enough once AMFI is disabled as described above.
 ```
 git clone https://github.com/seemoo-lab/airdrop-secret-extractor.git
 cd airdrop-secret-extractor
 make
 ./airdrop-secret-extractor
 ```
+`make` rebuilds, signs ad-hoc with the entitlements, and prints the embedded entitlements for verification.
+
+On macOS 14+, sharingd no longer stores the Apple ID account in the `com.apple.sharingd` preferences; the extractor reads it from `~/Library/Group Containers/group.com.apple.sharingd/Library/Application Support/AppleIDAccountInfo.plist` instead and falls back to the old preference on older releases.
 The program will ask you for a passphrase to store the key component on disk. You should now have three items in the current directory:
 
 * `validation_record.cms`
